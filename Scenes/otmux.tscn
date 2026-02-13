@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dvk1w6urb881x"]
+[gd_scene format=3 uid="uid://dvk1w6urb881x"]
 
 [ext_resource type="Script" uid="uid://dp1ybd338flbj" path="res://Scripts/Components/otmux.gd" id="1_74b5g"]
 [ext_resource type="Script" uid="uid://l7d1xbagx5xo" path="res://Scripts/Components/http_request.gd" id="2_pqeop"]
@@ -7,21 +7,21 @@
 [ext_resource type="PackedScene" uid="uid://ggmakp4pooau" path="res://Scenes/output_text.tscn" id="5_4ewo4"]
 [ext_resource type="PackedScene" uid="uid://bcfbstr1xi6j8" path="res://Scenes/popup_copy.tscn" id="5_nmwh8"]
 [ext_resource type="Script" uid="uid://c6ug6id68w0ub" path="res://Scripts/Components/command_handler.gd" id="7_ytals"]
+[ext_resource type="Script" uid="uid://bthkfbyj13ms1" path="res://Scripts/Components/recorder.gd" id="8_w2q5t"]
 [ext_resource type="Script" uid="uid://bjg78s510ia6n" path="res://Scripts/Components/bg_color_button.gd" id="9_4bgq1"]
-[ext_resource type="Script" uid="uid://bylajgsf4ox6m" path="res://Scripts/Components/command_suggest.gd" id="13_p6to2"]
 
 [sub_resource type="Theme" id="Theme_w2q5t"]
-default_font_size = 36
+default_font_size = 24
 
 [sub_resource type="InputEventKey" id="InputEventKey_w2q5t"]
 device = -1
+pressed = true
 keycode = 4194309
-echo = true
 
 [sub_resource type="Shortcut" id="Shortcut_4bgq1"]
 events = [SubResource("InputEventKey_w2q5t")]
 
-[node name="Otmux" type="Control" node_paths=PackedStringArray("save_button", "font_size")]
+[node name="Otmux" type="Control" unique_id=716555811 node_paths=PackedStringArray("save_button", "font_size")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,12 +34,12 @@ script = ExtResource("1_74b5g")
 save_button = NodePath("TabContainer/Settings/VBoxContainer/FontSizeSettings/SaveButton")
 font_size = NodePath("TabContainer/Settings/VBoxContainer/FontSizeSettings/FontSize")
 
-[node name="HTTPRequest" type="HTTPRequest" parent="." node_paths=PackedStringArray("input_text", "output_text")]
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1676573072 node_paths=PackedStringArray("input_text", "output_text")]
 script = ExtResource("2_pqeop")
-input_text = NodePath("../TabContainer/Terminal/OutputContainer/VBoxContainer/InputText")
-output_text = NodePath("../TabContainer/Terminal/OutputContainer/VBoxContainer/OutputText")
+input_text = NodePath("../TabContainer/Terminal/OutputContainer/InputSplit/InputText")
+output_text = NodePath("../TabContainer/Terminal/OutputContainer/InputSplit/OutputText")
 
-[node name="TabContainer" type="TabContainer" parent="."]
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1152835761]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,15 +47,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_font_sizes/font_size = 24
-current_tab = 1
+current_tab = 0
 
-[node name="Terminal" type="TabBar" parent="TabContainer"]
-visible = false
+[node name="Terminal" type="TabBar" parent="TabContainer" unique_id=1759694319]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="OutputContainer" type="ScrollContainer" parent="TabContainer/Terminal"]
+[node name="OutputContainer" type="ScrollContainer" parent="TabContainer/Terminal" unique_id=543660653]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,12 +62,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_khc6s")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Terminal/OutputContainer"]
+[node name="InputSplit" type="VSplitContainer" parent="TabContainer/Terminal/OutputContainer" unique_id=1998896353]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="OutputText" parent="TabContainer/Terminal/OutputContainer/VBoxContainer" instance=ExtResource("5_4ewo4")]
+[node name="OutputText" parent="TabContainer/Terminal/OutputContainer/InputSplit" unique_id=1544262559 instance=ExtResource("5_4ewo4")]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -79,17 +77,19 @@ bbcode_enabled = true
 text = ""
 autowrap_mode = 1
 
-[node name="InputText" parent="TabContainer/Terminal/OutputContainer/VBoxContainer" node_paths=PackedStringArray("output_text", "output_container") instance=ExtResource("2_qpmai")]
+[node name="InputText" parent="TabContainer/Terminal/OutputContainer/InputSplit" unique_id=1856683135 node_paths=PackedStringArray("output_text", "output_container", "input_split") instance=ExtResource("2_qpmai")]
 layout_mode = 2
-size_flags_vertical = 10
+size_flags_vertical = 3
 output_text = NodePath("../OutputText")
 output_container = NodePath("../..")
+input_split = NodePath("..")
 
-[node name="Editor" type="TabBar" parent="TabContainer"]
+[node name="Editor" type="TabBar" parent="TabContainer" unique_id=705515352]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Editor"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Editor" unique_id=92175147]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,24 +97,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Editor/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Editor/VBoxContainer" unique_id=689281305]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="TabContainer/Editor/VBoxContainer/HBoxContainer"]
+[node name="SaveButton" type="Button" parent="TabContainer/Editor/VBoxContainer/HBoxContainer" unique_id=1627454706]
 layout_mode = 2
-text = "save"
+text = "Save"
 
-[node name="CodeEdit" type="CodeEdit" parent="TabContainer/Editor/VBoxContainer"]
+[node name="Button" type="Button" parent="TabContainer/Editor/VBoxContainer/HBoxContainer" unique_id=2145039942]
+layout_mode = 2
+text = "Open File"
+
+[node name="NewEditorButton" type="Button" parent="TabContainer/Editor/VBoxContainer/HBoxContainer" unique_id=1794468992]
+layout_mode = 2
+text = "New Editor"
+
+[node name="MenuButton" type="MenuButton" parent="TabContainer/Editor/VBoxContainer/HBoxContainer" unique_id=588015743]
+layout_mode = 2
+text = "Settings"
+item_count = 2
+popup/item_0/text = "fontsize"
+popup/item_0/id = 0
+popup/item_1/id = 1
+
+[node name="CodeEdit" type="CodeEdit" parent="TabContainer/Editor/VBoxContainer" unique_id=542232091]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Settings" type="TabBar" parent="TabContainer"]
+[node name="Settings" type="TabBar" parent="TabContainer" unique_id=1182984148]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings" unique_id=262285107]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,51 +138,53 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FontSizeSettings" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+[node name="FontSizeSettings" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer" unique_id=705298319]
 layout_mode = 2
 
-[node name="FontSize" type="LineEdit" parent="TabContainer/Settings/VBoxContainer/FontSizeSettings"]
+[node name="FontSize" type="LineEdit" parent="TabContainer/Settings/VBoxContainer/FontSizeSettings" unique_id=336769802 node_paths=PackedStringArray("shortcut_context")]
 layout_mode = 2
 size_flags_horizontal = 3
+shortcut_context = NodePath("../SaveButton")
 text = "24"
 placeholder_text = "Font Size :"
 max_length = 2
 
-[node name="SaveButton" type="Button" parent="TabContainer/Settings/VBoxContainer/FontSizeSettings"]
+[node name="SaveButton" type="Button" parent="TabContainer/Settings/VBoxContainer/FontSizeSettings" unique_id=520127101]
 layout_mode = 2
 size_flags_horizontal = 3
 shortcut = SubResource("Shortcut_4bgq1")
 text = "Save"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer" unique_id=345664753]
 layout_mode = 2
 
-[node name="LineEdit" type="LineEdit" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="TabContainer/Settings/VBoxContainer/HBoxContainer" unique_id=70463258]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Background Color"
 editable = false
 
-[node name="BgColorButton" type="ColorPickerButton" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+[node name="BgColorButton" type="ColorPickerButton" parent="TabContainer/Settings/VBoxContainer/HBoxContainer" unique_id=1753117032]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("9_4bgq1")
 
-[node name="RestartButton" type="Button" parent="TabContainer/Settings/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="TabContainer/Settings/VBoxContainer" unique_id=113503517]
 layout_mode = 2
 text = "restart"
 
-[node name="SetupButton" type="Button" parent="TabContainer/Settings/VBoxContainer"]
+[node name="SetupButton" type="Button" parent="TabContainer/Settings/VBoxContainer" unique_id=345486833]
 layout_mode = 2
 text = "set up system"
 
-[node name="CommandHandler" type="Node" parent="."]
+[node name="CommandHandler" type="Node" parent="." unique_id=319988028]
 script = ExtResource("7_ytals")
 
-[node name="CommandSuggester" type="Node" parent="."]
-script = ExtResource("13_p6to2")
+[node name="Recorder" type="Node" parent="." unique_id=284752284]
+script = ExtResource("8_w2q5t")
 
-[node name="PopupCopy" parent="." instance=ExtResource("5_nmwh8")]
+[node name="PopupCopy" parent="." unique_id=184207204 instance=ExtResource("5_nmwh8")]
 position = Vector2i(175, 1007)
 visible = false
 

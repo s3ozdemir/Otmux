@@ -1,5 +1,5 @@
 extends Tool
-class_name Cat
+#class_name Cat
 
 func run(params : Array):
 	if params.is_empty():

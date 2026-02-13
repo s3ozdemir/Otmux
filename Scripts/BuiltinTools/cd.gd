@@ -1,5 +1,5 @@
 extends Tool
-class_name Cd
+#class_name Cd
 
 func run(params):
 #	[".."]

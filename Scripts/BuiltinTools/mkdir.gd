@@ -1,5 +1,5 @@
 extends Tool
-class_name Mkdir
+#class_name Mkdir
 
 func run(params :Array):
 	if params.is_empty():

@@ -1,5 +1,5 @@
 extends Tool
-class_name Gdown
+#class_name Gdown
 
 var result : int
 var result_text

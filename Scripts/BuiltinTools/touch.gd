@@ -1,5 +1,5 @@
 extends Tool
-class_name Touch
+#class_name Touch
 
 
 func run(params : Array):

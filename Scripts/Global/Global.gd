@@ -1,5 +1,6 @@
 extends Node
 
+##signal command_entered(command:String)
 signal command_entered(command:String)
 signal received_data(response_code, data)
 signal text_copied
@@ -12,23 +13,22 @@ signal waited(delay : float)
 ##Global.request_asked(url :String, output_data :OutputData)
 ##url parameter is required but output_data is optional 
 signal request_asked(http_parameters :Array, output_data :String)
-signal opened_keyboard(height)
+signal input_text_activated()
 
 var current_direrctory : String
-var custom_scripts : Dictionary
+var config_path := "user://save_data.cfg"
+var current_output := ""
 
 func _ready() -> void:
 	current_direrctory = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-	
 
 func get_http_request() -> HTTPRequest:
 	return get_parent().get_tree().current_scene.get_node("HTTPRequest")
-	
 
 func get_command_handler() -> CommandHandler:
 	return get_tree().current_scene.get_node("CommandHandler")
 
-func get_otmux():
+func get_otmux() -> Otmux:
 	return get_tree().current_scene
 
 func get_output_text():

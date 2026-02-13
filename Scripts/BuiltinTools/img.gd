@@ -1,5 +1,5 @@
 extends Tool
-class_name Img
+#class_name Img
 
 func run(params: Array):
 	if params.is_empty():

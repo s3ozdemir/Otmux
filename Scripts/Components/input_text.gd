@@ -3,15 +3,24 @@ class_name InputText
 
 @export var output_text: OutputText 
 @export var output_container: ScrollContainer
+@export var input_split : VSplitContainer
+@export var v_keyboard_height := 0.0
 
 func _ready() -> void:
-	focus_entered.connect(_on_focus_entered)
-	focus_exited.connect(_on_focus_exited)
+	#mouse_entered.connect(_on_mouse_entered)
+	#mouse_exited.connect(_on_mouse_exited)
 	Global.waited.connect(on_waited)
-	grab_focus()
-	gui_input.connect(_on_gui_input)
+	
 
-func _on_gui_input(event: InputEvent) -> void:
+func _process(_delta: float) -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		v_keyboard_height = DisplayServer.virtual_keyboard_get_height()
+	if v_keyboard_height > 0:
+		input_split.split_offset = -v_keyboard_height
+	else:
+		input_split.split_offset = 0
+
+func _gui_input(event: InputEvent) -> void:
 	if has_focus():
 		if event is InputEventKey and event.pressed:
 			if event.keycode == KEY_ENTER:
@@ -28,12 +37,6 @@ func lock_input_text(time : float = 3):
 func clear_outputs(input : String):
 	if input == "clear":
 		output_text.text = ""
-
-func _on_focus_entered() -> void:
-	output_container.ensure_control_visible(self)
-
-func _on_focus_exited() -> void:
-	output_container.ensure_control_visible(self)
 
 func on_waited(delay : float):
 	lock_input_text(delay)

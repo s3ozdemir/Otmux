@@ -1,5 +1,5 @@
 extends Tool
-class_name Ls
+#class_name Ls
 
 # Called when the node enters the scene tree for the first time.
 func run(params : Array):

@@ -1,5 +1,5 @@
 extends Tool
-class_name Zip
+#class_name Zip
 
 func run(params : Array):
 	if params.is_empty():

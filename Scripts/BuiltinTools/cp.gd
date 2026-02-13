@@ -1,5 +1,5 @@
 extends Tool
-class_name Cp
+#class_name Cp
 
 func run(params : Array):
 	#echo("not ready")

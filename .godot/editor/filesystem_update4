@@ -1,5 +1,4 @@
+res://Scripts/Components/command_handler.gd
 res://Scenes/otmux.tscn
-res://Scripts/Components/input_text.gd
-res://Scripts/BuiltinTools/wait.gd
-res://Scripts/BuiltinTools/cd.gd
-res://Scripts/BuiltinTools/edit.gd
+res://Scripts/BuiltinTools/gm.gd
+res://test_script.gd

@@ -1,5 +1,5 @@
 extends Tool
-class_name Rm
+#class_name Rm
 
 func run(params : Array):
 	if params.is_empty():

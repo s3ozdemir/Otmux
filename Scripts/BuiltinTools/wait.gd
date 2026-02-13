@@ -1,5 +1,5 @@
 extends Tool
-class_name Wait
+#class_name Wait
 
 func run(params : Array):
 	var delay := 1.0

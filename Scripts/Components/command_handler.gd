@@ -5,17 +5,22 @@ class_name CommandHandler
 
 var default_path = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 var builtin_tools_path := "res://Scripts/BuiltinTools/"
-var custom_scripts = Global.custom_scripts
-var res_path := "res://"
+var res_path_init := "res://"
 
 func _ready() -> void:
 	set_defaults()
 	Global.command_entered.connect(_on_command_entered)
 
-func _on_command_entered(command : String):
-	var output = await run_shell_command(command)
-	#if output == null : return
-	#Global.output_ready.emit(output)
+func _on_command_entered(input : String):
+	#Run a command
+	var commands := input.split("|")
+	commands.reverse()
+	
+	for command in commands:
+		if command == commands[0]:
+			await run_shell_command(command)
+			continue
+		await run_shell_command(command + Global.current_output)
 
 #Sub functions
 func run_shell_command(input : String):
@@ -40,9 +45,8 @@ func run_shell_command(input : String):
 		Global.output_ready.emit("no command")
 		return
 		
-	if path.begins_with(res_path):
+	if path.begins_with(res_path_init):
 		await run_script(path,params)
-		
 
 func set_defaults():
 	Global.current_direrctory = default_path
@@ -62,12 +66,24 @@ func get_tools() -> Dictionary:
 #	(after compiled to apk, gd files convert from .gd to .gdc files)
 	return builtin_tools
 
-func run_script(path:String,params : Array):
-	var output_data : String
-	var script = load(path) # load script
-	output_data = str( await script.new().run(params) ) # run the script 
+func run_script(path: String, params: Array):
+	var code := get_code(path)
+	#has_name_in_ClassDB(code)
 	
-	return output_data
+	var script = GDScript.new()
+	script.source_code = code
+	var err = script.reload()
+	
+	if !code.contains("func run(params : Array):"):
+		Global.output_ready.emit("file doesn't contain: \" func run(params : Array):\" ")
+		return
+	
+	if err != OK:
+		Global.output_ready.emit("parse error: Script couldn\'t load")
+		return
+	
+	var script_instance = script.new()
+	script_instance.run(params)
 	# (run function is not optional, it is similar to main function in C )
 	# eacht tool script needs a run function (gd script tools)
 
@@ -80,9 +96,42 @@ func find_script(command :String) -> String:
 			return path
 	
 	if path == "":
-		var custom_scripts = Variables.custom_scripts
-		for script in custom_scripts.keys():
+		var cfg := ConfigFile.new()
+		if cfg.load(Global.config_path) != OK:
+			return ""
+		
+		var section_name = "custom_scripts"
+		var keys = cfg.get_section_keys(section_name)
+		
+		for script in keys:
 			if script == command:
-				path = script
+				path = cfg.get_value(section_name, script)
 				return path
+			
 	return ""
+
+static func get_code(path : String) -> String:
+	
+	print_debug(path)
+	var file := FileAccess.open(path,FileAccess.READ)
+	if file == null:
+		
+		return ""
+	
+	var text = file.get_as_text()
+	file.close()
+	return text
+
+func has_name_in_ClassDB(code :String):
+	var forbidden := ClassDB.get_class_list()
+	for line in code.split("\n"):
+		line = line.strip_edges()
+		if line.begins_with("class_name "):
+			var name = line.substr(11).strip_edges()
+			return forbidden.has(name)
+		return false
+	
+	var aline := code.begins_with("class_name")
+	
+	
+		

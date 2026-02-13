@@ -1,5 +1,5 @@
 extends Tool
-class_name Req
+#class_name Req
 
 var output_datas : Array
 var datas : Array

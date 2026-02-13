@@ -1,5 +1,5 @@
 extends Tool
-class_name Eval
+#class_name Eval
 
 func run(params : Array):
 	

@@ -1,5 +1,5 @@
 extends Tool
-class_name Openex
+#class_name Openex
 
 func run(params : Array):
 	if params.is_empty():
