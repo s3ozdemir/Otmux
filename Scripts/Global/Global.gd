@@ -22,7 +22,7 @@ var current_output := ""
 func _ready() -> void:
 	current_direrctory = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 
-func get_http_request() -> HTTPRequest:
+func get_http_manager() -> HttpManager:
 	return get_parent().get_tree().current_scene.get_node("HTTPRequest")
 
 func get_command_handler() -> CommandHandler:

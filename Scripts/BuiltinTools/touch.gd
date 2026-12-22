@@ -1,14 +1,12 @@
 extends Tool
 #class_name Touch
 
-
 func run(params : Array):
 	if params.is_empty():
 		echo(Messages.parameter_message)
 	
 	var content : String
 	var _name = params[0]
-	
 	if params.size() > 1 :
 		content = params[1]
 		

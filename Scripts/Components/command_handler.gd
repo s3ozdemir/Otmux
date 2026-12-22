@@ -111,7 +111,6 @@ func find_script(command :String) -> String:
 	return ""
 
 static func get_code(path : String) -> String:
-	
 	print_debug(path)
 	var file := FileAccess.open(path,FileAccess.READ)
 	if file == null:

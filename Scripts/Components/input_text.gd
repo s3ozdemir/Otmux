@@ -10,7 +10,6 @@ func _ready() -> void:
 	#mouse_entered.connect(_on_mouse_entered)
 	#mouse_exited.connect(_on_mouse_exited)
 	Global.waited.connect(on_waited)
-	
 
 func _process(_delta: float) -> void:
 	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):

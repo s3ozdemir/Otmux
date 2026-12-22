@@ -6,6 +6,5 @@ func run(params : Array):
 	if file == null:
 		echo("null")
 		return
-	
 	var text = file.get_as_text()
 	echo(text)
